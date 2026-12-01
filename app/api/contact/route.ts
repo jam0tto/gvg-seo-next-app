@@ -1,10 +1,24 @@
 import { Resend } from "resend"
 import { NextRequest } from "next/server"
+import { createLead, type ZohoRecord } from "@/lib/zoho"
+import { ZOHO_LEAD_FIELDS as F } from "@/lib/zoho-fields"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 const FROM = "GVG <noreply@guimondvukovicgroup.com>"
 const DEFAULT_TO = "derek.guimond@guimondvukovicgroup.com"
+
+// Zoho Website Source picklist value. Must match Zoho exactly.
+const SITE_KEY = "www.guimondvukovicgroup.com"
+const LEAD_SOURCE = "Website"
+
+const FORM_NAMES: Record<string, string> = {
+  country: "Country page form",
+  athlete: "Athlete contact form",
+  "play-overseas": "Play overseas form",
+  "african-hub": "African students form",
+  "asian-hub": "Asian students form",
+}
 
 const COUNTRY_RECIPIENTS: Record<string, string> = {
   nigeria: "Jennifer Olawore <jennifer@guimondvukovicgroup.com>",
@@ -59,6 +73,59 @@ function row(label: string, value: string | undefined) {
   return `<tr><td style="padding:4px 12px 4px 0;font-weight:600;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:4px 0">${safe}</td></tr>`
 }
 
+const str = (v: unknown, max = 255) => (typeof v === "string" ? v.trim().slice(0, max) : "")
+
+/** Builds a Zoho Lead. Inputs Zoho has no field for go into Description, after the message. */
+function buildLead(
+  formType: string,
+  country: string | undefined,
+  fields: Record<string, string>,
+  emailFields: Record<string, string | undefined>,
+  attribution: Record<string, unknown>,
+): ZohoRecord {
+  const mapped = new Set(["First Name", "Last Name", "Email", "Phone", "Country"])
+  const details = Object.entries(emailFields)
+    .filter(([label, value]) => value && !mapped.has(label))
+    .map(([label, value]) => `${label}: ${value}`)
+  const tracking = [
+    ["UTM term", attribution.utm_term],
+    ["UTM content", attribution.utm_content],
+    ["GCLID", attribution.gclid],
+    ["FBCLID", attribution.fbclid],
+    ["Landing page", attribution.landing_page],
+    ["Referrer", attribution.referrer],
+  ]
+    .map(([label, v]) => [label, str(v, 500)])
+    .filter(([, v]) => v)
+    .map(([label, v]) => `${label}: ${v}`)
+  const description = [details.join("\n"), tracking.length ? `--- Tracking ---\n${tracking.join("\n")}` : ""]
+    .filter(Boolean)
+    .join("\n\n")
+    .slice(0, 30000)
+
+  const countryName = str(country, 100)
+  const formName = FORM_NAMES[formType] ?? "Website form"
+  const record: ZohoRecord = {
+    [F.firstName]: str(fields.firstName, 40),
+    [F.lastName]: str(fields.lastName, 80) || "Unknown",
+    [F.email]: str(fields.email, 100),
+    [F.phone]: str(fields.phone, 30),
+    [F.country]: countryName.charAt(0).toUpperCase() + countryName.slice(1),
+    [F.leadSource]: LEAD_SOURCE,
+    [F.websiteSource]: SITE_KEY,
+    [F.formName]: formType === "country" && countryName ? `${formName} — ${countryName}` : formName,
+    [F.utmSource]: str(attribution.utm_source),
+    [F.utmMedium]: str(attribution.utm_medium),
+    [F.utmCampaign]: str(attribution.utm_campaign),
+    [F.referralCode]: str(attribution.ref),
+    [F.description]: description,
+  }
+  for (const key of Object.keys(record)) {
+    if (record[key] === "") delete record[key]
+  }
+  return record
+}
+
 function buildHtml(subject: string, fields: Record<string, string | undefined>) {
   const rows = Object.entries(fields)
     .map(([label, value]) => row(label, value))
@@ -70,12 +137,16 @@ function buildHtml(subject: string, fields: Record<string, string | undefined>) 
 }
 
 export async function POST(request: NextRequest) {
-  let body: Record<string, string>
+  let rawBody: Record<string, unknown>
   try {
-    body = await request.json()
+    rawBody = await request.json()
   } catch {
     return Response.json({ error: "Invalid request body" }, { status: 400 })
   }
+  // Attribution captured client-side by lib/attribution.ts; every other value is a string.
+  const { attribution: rawAttribution, ...stringFields } = rawBody
+  const attribution = (typeof rawAttribution === "object" && rawAttribution ? rawAttribution : {}) as Record<string, unknown>
+  const body = stringFields as Record<string, string>
 
   const {
     formType,
@@ -152,24 +223,29 @@ export async function POST(request: NextRequest) {
       "First Name": fields.firstName,
       "Last Name": fields.lastName,
       "Email": fields.email,
-      "Country": fields.country,
+      "Country": country,
       "Message": fields.message,
     }
   } else {
     return Response.json({ error: "Unknown form type" }, { status: 400 })
   }
 
-  const { error } = await resend.emails.send({
-    from: FROM,
-    to,
-    replyTo: fields.email,
-    subject,
-    html: buildHtml(subject, emailFields),
-  })
+  // Email the team and create the Zoho Lead in parallel. Succeed if either works,
+  // so a Zoho outage never loses an enquiry (and vice versa).
+  const [emailResult, zohoResult] = await Promise.allSettled([
+    resend.emails
+      .send({ from: FROM, to, replyTo: fields.email, subject, html: buildHtml(subject, emailFields) })
+      .then(({ error }) => {
+        if (error) throw error
+      }),
+    createLead(buildLead(formType, country, fields, emailFields, attribution)),
+  ])
 
-  if (error) {
-    console.error("Resend error:", error)
-    return Response.json({ error: "Failed to send email" }, { status: 500 })
+  if (emailResult.status === "rejected") console.error("Resend error:", emailResult.reason)
+  if (zohoResult.status === "rejected") console.error("[api/contact] Zoho:", zohoResult.reason)
+
+  if (emailResult.status === "rejected" && zohoResult.status === "rejected") {
+    return Response.json({ error: "Failed to send enquiry" }, { status: 500 })
   }
 
   return Response.json({ success: true })

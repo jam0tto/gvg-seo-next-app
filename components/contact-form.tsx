@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { SpamGuard, resetSpamGuard } from "@/components/spam-guard"
+import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -26,10 +28,11 @@ export function ContactForm({ country }: ContactFormProps) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, formType: "country" }),
+        body: JSON.stringify({ ...data, formType: "country", attribution: getAttribution() }),
       })
       if (!res.ok) throw new Error()
       setSubmitted(true)
+      trackLead("country")
     } catch {
       resetSpamGuard()
       alert("Something went wrong. Please try again.")

@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { SpamGuard, resetSpamGuard } from "@/components/spam-guard"
+import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 import { Label } from "@/components/ui/label"
 
 export function AfricanInquiryForm() {
@@ -27,10 +29,11 @@ export function AfricanInquiryForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(e.currentTarget)), formType: "african-hub" }),
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(e.currentTarget)), formType: "african-hub", attribution: getAttribution() }),
       })
       if (!res.ok) throw new Error()
       setSubmitted(true)
+      trackLead("african-hub")
     } catch {
       resetSpamGuard()
       alert("Something went wrong. Please try again.")

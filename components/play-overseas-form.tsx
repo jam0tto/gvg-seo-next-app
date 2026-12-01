@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { SpamGuard, resetSpamGuard } from "@/components/spam-guard"
+import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 import { Input } from "@/components/ui/input"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 
@@ -93,10 +95,11 @@ export function PlayOverseasForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, formType: "play-overseas" }),
+        body: JSON.stringify({ ...data, formType: "play-overseas", attribution: getAttribution() }),
       })
       if (!res.ok) throw new Error()
       setSubmitted(true)
+      trackLead("play-overseas")
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ;(window as any).gtag?.("event", "conversion", { send_to: "AW-17496410069/-FAVCJC49d8bENWP-JZB" })
     } catch {
