@@ -25,8 +25,8 @@ const COUNTRY_RECIPIENTS: Record<string, string> = {
   zambia: "Abigail Kaloonje Simpasa <kalonje.abigail@guimondvukovicgroup.com>",
   kenya: "Dennis Nyariki <dennis.nyariki@guimondvukovicgroup.com>",
   pakistan: "Ahmed Virk <ahmedvirk@guimondvukovicgroup.com>",
-  india: "Mahesh Morampudi <mahesh@guimondvukovicgroup.com>",
-  nepal: "Riward Kc <riwardkc@guimondvukovicgroup.com>",
+  india: "Hiranya Ayachitula <hiranya@guimondvukovicgroup.com>",
+  nepal: "Sharmila Adikari <sharmila@guimondvukovicgroup.com>",
 }
 
 // Must match HONEYPOT_FIELD in components/spam-guard.tsx

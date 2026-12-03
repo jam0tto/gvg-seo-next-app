@@ -97,8 +97,8 @@ All forms POST to `app/api/contact/route.ts` via the Resend SDK. API key is in `
 - Zambia → Abigail Kaloonje Simpasa `kalonje.abigail@guimondvukovicgroup.com`
 - Kenya → Dennis Nyariki `dennis.nyariki@guimondvukovicgroup.com`
 - Pakistan → Ahmed Virk `ahmedvirk@guimondvukovicgroup.com`
-- India → Mahesh Morampudi `mahesh@guimondvukovicgroup.com`
-- Nepal → Riward Kc `riwardkc@guimondvukovicgroup.com`
+- India → Hiranya Ayachitula `hiranya@guimondvukovicgroup.com`
+- Nepal → Sharmila Adikari `sharmila@guimondvukovicgroup.com`
 - All other forms (athlete, african-hub, asian-hub) → `derek.guimond@guimondvukovicgroup.com`
 
 **From:** `noreply@guimondvukovicgroup.com` (domain already verified in Resend on the account that owns this key)
