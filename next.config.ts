@@ -55,6 +55,8 @@ const nextConfig: NextConfig = {
       { source: "/india.html", destination: "/countries/india", permanent: true },
       { source: "/nepal.html", destination: "/countries/nepal", permanent: true },
       { source: "/pakistan.html", destination: "/countries/pakistan", permanent: true },
+      // Pakistan is paused: the page is kept in code but unlinked. Temporary, so it can be restored.
+      { source: "/countries/pakistan", destination: "/asian-students", permanent: false },
     ];
   },
 };

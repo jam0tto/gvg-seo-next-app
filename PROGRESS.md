@@ -49,7 +49,7 @@ This file tracks what has been built and what remains, with enough context to co
 | `/faq` | `app/faq/page.tsx` | 12 Q&A pairs, native details/summary accordion |
 | `/play-overseas-information` | `app/play-overseas-information/page.tsx` | Value prop, cost breakdown, founders with headshot photos, athlete form |
 | `/african-students` | `app/african-students/page.tsx` | Hub → Nigeria/Kenya/Zambia, inquiry form |
-| `/asian-students` | `app/asian-students/page.tsx` | Hub → India/Pakistan/Nepal, inquiry form |
+| `/asian-students` | `app/asian-students/page.tsx` | Hub → India/Nepal, inquiry form |
 | `/recruitment` | `app/recruitment/page.tsx` | B2B page for university coaches, mailto CTA |
 | `/undergraduate-studies` | `app/undergraduate-studies/page.tsx` | UCAS support page, 7 services, signup CTA |
 | `/privacy-policy` | `app/privacy-policy/page.tsx` | Prose layout, last updated July 30 2020 |
@@ -58,7 +58,7 @@ This file tracks what has been built and what remains, with enough context to co
 | `/countries/zambia` | `app/countries/zambia/page.tsx` | CountryPageLayout |
 | `/countries/india` | `app/countries/india/page.tsx` | CountryPageLayout |
 | `/countries/nepal` | `app/countries/nepal/page.tsx` | CountryPageLayout |
-| `/countries/pakistan` | `app/countries/pakistan/page.tsx` | CountryPageLayout |
+| `/countries/pakistan` | `app/countries/pakistan/page.tsx` | Paused 2026-12-14: unlinked, temporarily redirects to `/asian-students` |
 | `/sports/basketball` | `app/sports/basketball/page.tsx` | SportPageLayout |
 | `/sports/volleyball` | `app/sports/volleyball/page.tsx` | SportPageLayout |
 | `/sports/soccer` | `app/sports/soccer/page.tsx` | SportPageLayout |
@@ -96,10 +96,13 @@ All forms POST to `app/api/contact/route.ts` via the Resend SDK. API key is in `
 - Nigeria → Jennifer Olawore `jennifer@guimondvukovicgroup.com`
 - Zambia → Abigail Kaloonje Simpasa `kalonje.abigail@guimondvukovicgroup.com`
 - Kenya → Dennis Nyariki `dennis.nyariki@guimondvukovicgroup.com`
-- Pakistan → Ahmed Virk `ahmedvirk@guimondvukovicgroup.com`
+- Pakistan → Derek (paused 2026-12-14; no Area Manager). Restore steps: `docs/ZOHO_INTEGRATION_PLAN.md` in the study repo
 - India → Hiranya Ayachitula `hiranya@guimondvukovicgroup.com`
 - Nepal → Sharmila Adikari `sharmila@guimondvukovicgroup.com`
 - All other forms (athlete, african-hub, asian-hub) → `derek.guimond@guimondvukovicgroup.com`
+- (2026-12-02) India and Nepal changed from Mahesh / Riward, who left the company.
+
+**Zoho CRM (live 2026-12-02):** the same route also creates a Zoho Lead (Website Source `www.guimondvukovicgroup.com`). Lead owner comes from an assignment rule cloned from the study site's (same Area Managers, none match → Derek); its ID is `ZOHO_ASSIGNMENT_RULE_ID` in Vercel. Hub forms send a free-text country, so typos route to Derek.
 
 **From:** `noreply@guimondvukovicgroup.com` (domain already verified in Resend on the account that owns this key)
 
@@ -220,7 +223,7 @@ Hover-dropdown nav (`components/header.tsx`). Mobile uses accordion expand/colla
 
 - **Play Overseas** → `/play-overseas-information` (direct link)
 - **African Students** → `/african-students` + dropdown: Nigeria, Kenya, Zambia
-- **Asian Students** → `/asian-students` + dropdown: India, Pakistan, Nepal
+- **Asian Students** → `/asian-students` + dropdown: India, Nepal
 - **Sports** → `/sports` + mega-menu dropdown (4-column grid, all 24 sports)
 - **More** → dropdown only: Undergraduate Studies, Recruitment, FAQ, News, Contact
 

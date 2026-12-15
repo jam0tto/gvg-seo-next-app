@@ -12,13 +12,13 @@ const LAUNCH_DATE = "2026-11-09"
 // Every indexable page, mapped to the date its content last meaningfully changed.
 // Adding a page? Add it here too.
 const pages: Record<string, string> = {
-  "/": LAUNCH_DATE,
+  "/": "2026-12-14",
   "/play-overseas-information": LAUNCH_DATE,
   "/finance-and-financial-aid": LAUNCH_DATE,
   "/ncaa-naia-usports": LAUNCH_DATE,
   "/playing-professionally-overseas": LAUNCH_DATE,
   "/african-students": LAUNCH_DATE,
-  "/asian-students": LAUNCH_DATE,
+  "/asian-students": "2026-12-14",
   "/sports": LAUNCH_DATE,
   "/recruitment": LAUNCH_DATE,
   "/undergraduate-studies": LAUNCH_DATE,
@@ -30,9 +30,8 @@ const pages: Record<string, string> = {
   "/countries/nigeria": LAUNCH_DATE,
   "/countries/kenya": LAUNCH_DATE,
   "/countries/zambia": LAUNCH_DATE,
-  "/countries/india": LAUNCH_DATE,
-  "/countries/nepal": LAUNCH_DATE,
-  "/countries/pakistan": LAUNCH_DATE,
+  "/countries/india": "2026-12-14",
+  "/countries/nepal": "2026-12-14",
 
   "/sports/basketball": LAUNCH_DATE,
   "/sports/volleyball": LAUNCH_DATE,

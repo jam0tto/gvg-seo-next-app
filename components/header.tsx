@@ -57,7 +57,6 @@ const navigation: NavItem[] = [
     href: "/asian-students",
     children: [
       { label: "India", href: "/countries/india" },
-      { label: "Pakistan", href: "/countries/pakistan" },
       { label: "Nepal", href: "/countries/nepal" },
     ],
   },

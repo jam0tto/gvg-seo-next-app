@@ -250,12 +250,12 @@ export default function HomePage() {
                 countries: ["Nigeria", "Kenya", "Zambia"],
               },
               {
-                title: "Indian, Pakistani & SE Asian Students",
+                title: "Indian, Nepali & SE Asian Students",
                 description:
-                  "Dedicated support for students from India, Pakistan, Nepal, and across Southeast Asia pursuing UK university opportunities.",
+                  "Dedicated support for students from India, Nepal, and across Southeast Asia pursuing UK university opportunities.",
                 href: "/asian-students",
                 linkLabel: "Explore Asian student programs",
-                countries: ["India", "Pakistan", "Nepal"],
+                countries: ["India", "Nepal"],
               },
             ].map((region) => (
               <Card key={region.title} className="overflow-hidden border-0 shadow-sm transition-shadow hover:shadow-md">

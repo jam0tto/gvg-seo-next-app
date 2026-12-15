@@ -59,13 +59,6 @@ export default function RootLayout({
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />
         <AttributionCapture />
-        {/* Opinly analytics. data-key is a public, write-only key, shared with the study site. */}
-        <Script
-          id="opinly-pixel"
-          strategy="afterInteractive"
-          src="https://static.opinly.ai/p.js"
-          data-key="pk--awWU-zYtlJEOxqaOtHjAhhL-BJw9N0a7bO1MTa"
-        />
       </body>
       {/* Google Analytics (GA4) + Google Ads — single gtag.js load, both properties configured */}
       <Script

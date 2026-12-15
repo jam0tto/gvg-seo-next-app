@@ -8,12 +8,11 @@ import { pageMetadata, ogImages } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "Asian Students | Study in the UK | Guimond Vukovic Group",
-  description: "Free consulting for student athletes from India, Pakistan, Nepal, and across Asia. Study in the UK with scholarship opportunities of 20–40% off tuition.",
+  description: "Free consulting for student athletes from India, Nepal, and across Asia. Study in the UK with scholarship opportunities of 20–40% off tuition.",
   path: "/asian-students",
   image: ogImages.london,
   keywords: [
     "Indian students UK",
-    "Pakistan students UK",
     "Nepal students UK",
     "Asian students scholarship UK",
     "study abroad Asia",
@@ -22,7 +21,6 @@ export const metadata = pageMetadata({
 
 const countryLinks = [
   { name: "India", href: "/countries/india", thumbnail: "/images/india_thumbnail.jpg" },
-  { name: "Pakistan", href: "/countries/pakistan", thumbnail: "/images/pakistan_thumbnail.jpg" },
   { name: "Nepal", href: "/countries/nepal", thumbnail: "/images/nepal_thumbnail.jpg" },
 ]
 
@@ -56,7 +54,7 @@ export default function AsianStudentsPage() {
             Asian Student Athletes
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-indigo-100 text-pretty">
-            We connect talented student athletes from India, Pakistan, Nepal, and across Asia with UK university
+            We connect talented student athletes from India, Nepal, and across Asia with UK university
             opportunities — complete with scholarship support and end-to-end guidance. Our services are completely
             free.
           </p>
@@ -74,7 +72,7 @@ export default function AsianStudentsPage() {
                 Opportunities Across Asia
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                If you are a prospective student from India, Pakistan, or Asia, please send us an enquiry and we will
+                If you are a prospective student from India, Nepal, or elsewhere in Asia, please send us an enquiry and we will
                 be in touch regarding opportunities to study in the UK. Scholarships of around 20–40% off tuition are
                 commonly available. Our services are totally free.
               </p>
@@ -84,7 +82,7 @@ export default function AsianStudentsPage() {
               </p>
             </div>
             {/* Country cards */}
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {countryLinks.map((country) => (
                 <Link key={country.name} href={country.href} className="group">
                   <Card className="overflow-hidden border-border/50 transition-shadow hover:shadow-md h-full">

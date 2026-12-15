@@ -10,7 +10,6 @@ const africanCountries = [
 const asianCountries = [
   { label: "Nepal", href: "/countries/nepal" },
   { label: "India", href: "/countries/india" },
-  { label: "Pakistan", href: "/countries/pakistan" },
 ]
 
 const companyLinks = [

@@ -24,7 +24,6 @@ const COUNTRY_RECIPIENTS: Record<string, string> = {
   nigeria: "Jennifer Olawore <jennifer@guimondvukovicgroup.com>",
   zambia: "Abigail Kaloonje Simpasa <kalonje.abigail@guimondvukovicgroup.com>",
   kenya: "Dennis Nyariki <dennis.nyariki@guimondvukovicgroup.com>",
-  pakistan: "Ahmed Virk <ahmedvirk@guimondvukovicgroup.com>",
   india: "Hiranya Ayachitula <hiranya@guimondvukovicgroup.com>",
   nepal: "Sharmila Adikari <sharmila@guimondvukovicgroup.com>",
 }

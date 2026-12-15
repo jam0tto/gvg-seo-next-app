@@ -46,7 +46,7 @@ export function CountryPageLayout({
 }: CountryPageLayoutProps) {
   const parentPage = region === "africa"
     ? { label: "African Students", href: "/african-students" }
-    : { label: "Indian, Pakistani & SE Asian Students", href: "/asian-students" }
+    : { label: "Indian, Nepali & SE Asian Students", href: "/asian-students" }
 
   return (
     <main>
