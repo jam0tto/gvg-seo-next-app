@@ -7,7 +7,7 @@ import { pageMetadata, ogImages } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "Guimond Vukovic Group | Play Overseas & Earn Your Masters",
-  description: "Free consulting for NCAA, NAIA, and club athletes to play sports in the UK while earning a Master's degree. 60+ athletes placed, 100% free.",
+  description: "Free consulting for NCAA, NAIA, and club athletes to play sports in the UK while earning a Master's degree. 600+ athletes placed, 100% free.",
   path: "/",
   image: ogImages.home,
   keywords: [
@@ -79,7 +79,7 @@ export default function HomePage() {
       <section className="border-b bg-background">
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border md:grid-cols-4">
           {[
-            { value: "60+", label: "Athletes Placed" },
+            { value: "600+", label: "Athletes Placed" },
             { value: "15+", label: "Partner Universities" },
             { value: "Free", label: "Cost to Athletes" },
             { value: "12 Mo", label: "Master's Duration" },
@@ -290,7 +290,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl font-bold md:text-4xl">Ready to Play Overseas?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90">
-            Join over 60 athletes who have earned their Master&apos;s degree and played competitive sports in the UK.
+            Join over 600 athletes who have earned their Master&apos;s degree and played competitive sports in the UK.
             Our services are completely free.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">

@@ -21,7 +21,7 @@ export const metadata = pageMetadata({
 const stats = [
   { value: "50+", label: "Professional Contracts Signed" },
   { value: "5+", label: "UK-Based Player Contracts" },
-  { value: "60+", label: "Athletes in Postgrad Programs" },
+  { value: "600+", label: "Athletes in Postgrad Programs" },
   { value: "15+", label: "Countries Represented" },
 ]
 
