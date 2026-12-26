@@ -78,6 +78,13 @@ export default function RootLayout({
           `,
         }}
       />
+      {/* Nuwtonic SEO overlay loader. Audits only: automatic fixes must stay off in Nuwtonic (see gvg-study-next-app/docs/NUWTONIC_INTEGRATION.md). */}
+      <Script
+        src="https://cdn.nuwtonic.com/nuwtonic-overlay-loader.v1.js"
+        data-site="nt_2DrIxxc38-ysQK-oWAWqpPRV"
+        data-overlay-base="https://cdn.nuwtonic.com/overlays/v1"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
