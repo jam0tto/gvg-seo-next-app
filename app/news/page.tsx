@@ -81,7 +81,7 @@ export default function NewsPage() {
       <section className="border-b bg-background">
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border md:grid-cols-4">
           {[
-            { value: "60+", label: "Athletes in Postgrad Programs" },
+            { value: "600+", label: "Athletes in Postgrad Programs" },
             { value: "50+", label: "Professional Contracts Signed" },
             { value: "5+", label: "UK-Based Player Contracts" },
             { value: "15+", label: "Countries Represented" },
